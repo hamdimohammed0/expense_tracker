@@ -79,7 +79,7 @@ lib/
 1. Clone the repository:
 
 ```bash
-git clone <repository-url>
+git clone <https://github.com/hamdimohammed0/expense_tracker.git>
 ```
 
 2. Navigate to the project directory:
