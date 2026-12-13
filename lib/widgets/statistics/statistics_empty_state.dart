@@ -1,3 +1,4 @@
+import 'package:expense_tracker/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 class StatisticsEmptyState extends StatelessWidget {
@@ -6,7 +7,7 @@ class StatisticsEmptyState extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-
+    final l10n = AppLocalizations.of(context)!;
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(24.0),
@@ -20,7 +21,7 @@ class StatisticsEmptyState extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             Text(
-              'لا توجد بيانات لحساب الإحصائيات',
+              l10n.noStatisticsData,
               style: theme.textTheme.titleLarge?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),

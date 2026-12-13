@@ -1,3 +1,4 @@
+import 'package:expense_tracker/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 class SaveExpenseButton extends StatelessWidget {
@@ -14,6 +15,7 @@ class SaveExpenseButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return ElevatedButton(
       onPressed: isSaving ? null : onPressed,
       style: ElevatedButton.styleFrom(
@@ -22,10 +24,10 @@ class SaveExpenseButton extends StatelessWidget {
       ),
       child: Text(
         isSaving
-            ? 'جاري الحفظ...'
+            ? l10n.saving
             : isEditing
-            ? 'تعديل المصروف'
-            : 'حفظ المصروف',
+            ? l10n.editExpense
+            : l10n.saveExpense,
       ),
     );
   }

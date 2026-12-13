@@ -1,3 +1,4 @@
+import 'package:expense_tracker/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:expense_tracker/models/expense_statistics.dart';
 
@@ -9,7 +10,7 @@ class ExpenseStatisticsSummary extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-
+    final l10n = AppLocalizations.of(context)!;
     return Row(
       children: [
         Expanded(
@@ -22,7 +23,7 @@ class ExpenseStatisticsSummary extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'الإجمالي (Total)',
+                    l10n.totalExpenses,
                     style: theme.textTheme.titleSmall?.copyWith(
                       color: theme.colorScheme.onPrimaryContainer,
                     ),
@@ -51,14 +52,14 @@ class ExpenseStatisticsSummary extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'العدد (Count)',
+                    l10n.count,
                     style: theme.textTheme.titleSmall?.copyWith(
                       color: theme.colorScheme.onSecondaryContainer,
                     ),
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    '${statistics.count} مصروفات',
+                    statistics.count.toString(),
                     style: theme.textTheme.titleLarge?.copyWith(
                       fontWeight: FontWeight.bold,
                       color: theme.colorScheme.onSecondaryContainer,

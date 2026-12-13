@@ -1,0 +1,101 @@
+{
+  "@@locale": "ar",
+
+  "appTitle": "متتبع المصروفات",
+
+  "home": "الرئيسية",
+  "statistics": "الإحصائيات",
+  "settings": "الإعدادات",
+
+  "language": "اللغة",
+  "english": "الإنجليزية",
+  "arabic": "العربية",
+
+  "addExpense": "إضافة مصروف",
+  "editExpense": "تعديل مصروف",
+  "deleteExpense": "حذف مصروف",
+
+  "save": "حفظ",
+  "cancel": "إلغاء",
+  "search": "بحث",
+
+  "totalExpenses": "إجمالي المصروفات",
+  "averageExpense": "المتوسط",
+  "highestExpense": "الأعلى",
+  "lowestExpense": "الأقل",
+
+
+  "confirmDelete": "تأكيد الحذف",
+  "deleteExpenseConfirmation": "هل تريد حذف هذا المصروف؟",
+  "delete": "حذف",
+  "confirm": "تأكيد",
+  "selectDateRange": "اختر النطاق الزمني",
+  "unexpectedError": "حدث خطأ غير متوقع",
+  "retry": "إعادة المحاولة",
+
+  "all": "الكل",
+  "food": "طعام",
+  "transportation": "مواصلات",
+  "shopping": "تسوق",
+  "bills": "فواتير",
+  "entertainment": "ترفيه",
+  "general": "عام",
+
+  "allTime": "كل الفترات",
+  "today": "اليوم",
+  "yesterday": "الأمس",
+  "thisWeek": "هذا الأسبوع",
+  "thisMonth": "هذا الشهر",
+  "customRange": "فترة مخصصة",
+
+  "filteredResults": "النتائج المفلترة",
+  "recentExpenses": "المصروفات الأخيرة",
+  "sortExpenses": "ترتيب المصروفات",
+  "newestFirst": "الأحدث أولاً",
+  "oldestFirst": "الأقدم أولاً",
+  "highestAmount": "الأعلى مبلغاً",
+  "lowestAmount": "الأقل مبلغاً",
+  "reset": "إعادة ضبط",
+  "resetFilters": "إعادة ضبط الفلاتر",
+
+  "noMatchingExpenses": "لا توجد مصروفات مطابقة للفلاتر",
+  "noExpensesYet": "لا توجد مصروفات بعد",
+  "searchExpenseHint": "البحث عن مصروف...",
+
+  "displayedTotalExpenses": "إجمالي المصروفات ",
+  "displayedExpenseCount": "{count, plural, zero{لا توجد مصروفات معروضة} one{مصروف واحد معروض} two{مصروفان معروضان} few{# مصروفات معروضة} many{# مصروفًا معروضًا} other{# مصروف معروض}}",
+  "@displayedExpenseCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+
+  "title": "العنوان",
+"enterTitle": "الرجاء إدخال العنوان",
+"amount": "المبلغ",
+"enterAmount": "الرجاء إدخال المبلغ",
+"invalidAmount": "الرجاء إدخال مبلغ صحيح أكبر من 0",
+"category": "التصنيف",
+"date": "التاريخ",
+"optionalNote": "ملاحظة (اختياري)",
+
+"saving": "جاري الحفظ...",
+"saveExpense": "حفظ المصروف",
+
+"selectDate": "اختر التاريخ",
+
+
+"loadExpensesFailed": "تعذر تحميل المصروفات",
+"addExpenseFailed": "تعذر إضافة المصروف",
+"updateExpenseFailed": "تعذر تعديل المصروف",
+"deleteExpenseFailed": "تعذر حذف المصروف",
+
+"count": "العدد",
+"byCategory": "حسب التصنيف",
+"noStatisticsData": "لا توجد بيانات لحساب الإحصائيات"
+
+
+
+}

@@ -1,3 +1,4 @@
+import 'package:expense_tracker/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 class ExpenseSearchField extends StatelessWidget {
@@ -14,13 +15,14 @@ class ExpenseSearchField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0),
       child: TextField(
         controller: controller,
         onChanged: onChanged,
         decoration: InputDecoration(
-          hintText: 'البحث عن مصروف...',
+          hintText: l10n.searchExpenseHint,
           prefixIcon: const Icon(Icons.search, size: 20),
           suffixIcon: controller.text.isNotEmpty
               ? IconButton(

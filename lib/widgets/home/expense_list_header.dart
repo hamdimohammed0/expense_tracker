@@ -1,3 +1,4 @@
+import 'package:expense_tracker/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:expense_tracker/cubits/expense_state.dart';
 
@@ -18,14 +19,14 @@ class ExpenseListHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-
+    final l10n = AppLocalizations.of(context)!;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(
-            hasActiveFilters ? 'النتائج المفلترة' : 'المصروفات الأخيرة',
+            hasActiveFilters ? l10n.filteredResults : l10n.recentExpenses,
             style: theme.textTheme.titleSmall?.copyWith(
               fontWeight: FontWeight.bold,
             ),
@@ -36,23 +37,23 @@ class ExpenseListHeader extends StatelessWidget {
                 initialValue: sortOption,
                 onSelected: onSortSelected,
                 icon: const Icon(Icons.sort, size: 20),
-                tooltip: 'ترتيب المصروفات',
+                tooltip: l10n.sortExpenses,
                 itemBuilder: (context) => [
-                  const PopupMenuItem(
+                  PopupMenuItem(
                     value: ExpenseSortOption.newest,
-                    child: Text('الأحدث أولاً'),
+                    child: Text(l10n.newestFirst),
                   ),
-                  const PopupMenuItem(
+                  PopupMenuItem(
                     value: ExpenseSortOption.oldest,
-                    child: Text('الأقدم أولاً'),
+                    child: Text(l10n.oldestFirst),
                   ),
-                  const PopupMenuItem(
+                  PopupMenuItem(
                     value: ExpenseSortOption.highestAmount,
-                    child: Text('الأعلى مبلغاً'),
+                    child: Text(l10n.highestAmount),
                   ),
-                  const PopupMenuItem(
+                  PopupMenuItem(
                     value: ExpenseSortOption.lowestAmount,
-                    child: Text('الأقل مبلغاً'),
+                    child: Text(l10n.lowestAmount),
                   ),
                 ],
               ),
@@ -60,7 +61,7 @@ class ExpenseListHeader extends StatelessWidget {
                 TextButton.icon(
                   onPressed: onResetFilters,
                   icon: const Icon(Icons.refresh, size: 16),
-                  label: const Text('إعادة ضبط'),
+                  label: Text(l10n.reset),
                   style: TextButton.styleFrom(
                     padding: const EdgeInsets.symmetric(horizontal: 8),
                   ),

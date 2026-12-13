@@ -190,4 +190,72 @@ Expense model, SQLite database helper, and expense repository implemented succes
 - Ran the application and manually checked the implemented screens.
 
 ### Git
+- Commit: `abfcf98`
+- Message: `feat: implement expense management and statistics features`
+
+---
+
+## Step 08 – Localization Implementation
+
+### Objective
+Add Arabic and English language support to the application.
+
+### Implemented
+
+**1. Localization Configuration**
+- Added Flutter Localization dependencies.
+- Configured localization using `l10n.yaml`.
+- Created Arabic and English ARB files:
+  - `app_ar.arb`
+  - `app_en.arb`
+- Generated localization classes using `flutter gen-l10n`.
+
+**2. Locale Management**
+- Created `LocaleCubit` to manage the application locale.
+- Implemented automatic language detection based on the device language.
+- Used English as the fallback language for unsupported device languages.
+- Implemented manual language selection.
+- Used SharedPreferences to persist the selected language.
+
+**3. Settings Screen**
+- Created SettingsScreen.
+- Added Arabic and English language selection.
+- Connected language selection to LocaleCubit.
+
+**4. Navigation Updates**
+- Added SettingsScreen to MainNavigationScreen.
+- Updated NavigationBar to include Home, Statistics, and Settings.
+- Continued using IndexedStack to preserve screen states.
+
+**5. UI Localization**
+- Localized application screens and reusable UI components.
+- Added Arabic and English translations for application labels, buttons, filters, categories, validation messages, and error messages.
+- Added pluralization support for displayed expense counts.
+- Localized date formatting.
+- Supported automatic RTL and LTR layout directions.
+
+**6. Category Localization Refactoring**
+- Extracted the shared category translation function into `category_localization.dart`.
+- Removed duplicated category translation functions from individual widgets.
+- Kept original category values unchanged to preserve data consistency.
+
+### Technical Decisions
+- Used Flutter's official localization system.
+- Used ARB files to manage translations.
+- Used LocaleCubit for locale state management.
+- Used SharedPreferences to persist manual language selection.
+- Detected the device language when no saved language preference exists.
+- Kept category storage values independent from their localized display labels.
+- Separated category information from category localization logic.
+
+### Verification
+- Ran `flutter gen-l10n` successfully.
+- Ran `dart format lib` successfully.
+- Ran `flutter analyze` with no issues found.
+- Manually tested the application and verified language switching and application functionality.
+
+### Documentation
+- Updated README.md to include localization features and technologies.
+
+### Git
 - Pending commit.

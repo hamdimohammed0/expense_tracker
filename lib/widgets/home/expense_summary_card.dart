@@ -1,3 +1,4 @@
+import 'package:expense_tracker/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 class ExpenseSummaryCard extends StatelessWidget {
@@ -13,7 +14,7 @@ class ExpenseSummaryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-
+    final l10n = AppLocalizations.of(context)!;
     return Container(
       width: double.infinity,
       margin: const EdgeInsets.fromLTRB(16, 12, 16, 4),
@@ -27,7 +28,7 @@ class ExpenseSummaryCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'إجمالي المصروفات المعروضة',
+                l10n.displayedTotalExpenses,
                 style: theme.textTheme.titleSmall?.copyWith(
                   color: theme.colorScheme.onPrimaryContainer,
                 ),
@@ -42,7 +43,7 @@ class ExpenseSummaryCard extends StatelessWidget {
               ),
               const SizedBox(height: 6),
               Text(
-                '$expenseCount مصروفات معروضة',
+                l10n.displayedExpenseCount(expenseCount),
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: theme.colorScheme.onPrimaryContainer,
                 ),

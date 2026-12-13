@@ -1,3 +1,4 @@
+import 'package:expense_tracker/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:expense_tracker/cubits/expense_state.dart';
 
@@ -15,9 +16,9 @@ class ExpenseDateFilter extends StatelessWidget {
     required this.onCustomRangeSelected,
   });
 
-  String _getDateFilterLabel() {
+  String _getDateFilterLabel(AppLocalizations l10n) {
     if (customDateRange == null) {
-      return 'فترة مخصصة';
+      return l10n.customRange;
     }
 
     return '${customDateRange!.start.year}/${customDateRange!.start.month}/${customDateRange!.start.day} - '
@@ -42,28 +43,32 @@ class ExpenseDateFilter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return SizedBox(
       height: 42,
       child: ListView(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 12),
         children: [
-          _buildDateChip(label: 'كل الأوقات', option: DateFilterOption.allTime),
-          _buildDateChip(label: 'اليوم', option: DateFilterOption.today),
-          _buildDateChip(label: 'الأمس', option: DateFilterOption.yesterday),
+          _buildDateChip(label: l10n.allTime, option: DateFilterOption.allTime),
+          _buildDateChip(label: l10n.today, option: DateFilterOption.today),
           _buildDateChip(
-            label: 'هذا الأسبوع',
+            label: l10n.yesterday,
+            option: DateFilterOption.yesterday,
+          ),
+          _buildDateChip(
+            label: l10n.thisWeek,
             option: DateFilterOption.thisWeek,
           ),
           _buildDateChip(
-            label: 'هذا الشهر',
+            label: l10n.thisMonth,
             option: DateFilterOption.thisMonth,
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 4.0),
             child: FilterChip(
               selected: selectedOption == DateFilterOption.customRange,
-              label: Text(_getDateFilterLabel()),
+              label: Text(_getDateFilterLabel(l10n)),
               onSelected: (selected) {
                 onCustomRangeSelected();
               },

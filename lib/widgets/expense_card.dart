@@ -1,6 +1,9 @@
+import 'package:expense_tracker/core/category_localization.dart';
+import 'package:expense_tracker/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:expense_tracker/core/category_info.dart';
 import 'package:expense_tracker/models/expense_model.dart';
+import 'package:intl/intl.dart';
 
 class ExpenseCard extends StatelessWidget {
   final ExpenseModel expense;
@@ -14,14 +17,15 @@ class ExpenseCard extends StatelessWidget {
     this.onDelete,
   });
 
-  String _formatDate(DateTime date) {
-    return '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
-  }
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final categoryIcon = CategoryInfo.getIcon(expense.category);
+    final l10n = AppLocalizations.of(context)!;
+
+    final formattedDate = DateFormat.yMMMd(
+      l10n.localeName,
+    ).format(expense.date);
 
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
@@ -47,7 +51,7 @@ class ExpenseCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                '${expense.category} • ${_formatDate(expense.date)}',
+                '${getCategoryLabel(expense.category, l10n)} • $formattedDate',
                 style: theme.textTheme.bodySmall,
               ),
               if (expense.note != null && expense.note!.isNotEmpty) ...[

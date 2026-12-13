@@ -1,5 +1,8 @@
+import 'package:expense_tracker/core/category_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:expense_tracker/core/category_info.dart';
+import 'package:expense_tracker/l10n/generated/app_localizations.dart';
+import 'package:intl/intl.dart';
 
 class ExpenseFormFields extends StatelessWidget {
   final TextEditingController titleController;
@@ -25,19 +28,20 @@ class ExpenseFormFields extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         // Title
         TextFormField(
           controller: titleController,
-          decoration: const InputDecoration(
-            labelText: 'العنوان',
+          decoration: InputDecoration(
+            labelText: l10n.title,
             border: OutlineInputBorder(),
           ),
           validator: (value) {
             if (value == null || value.trim().isEmpty) {
-              return 'الرجاء إدخال العنوان';
+              return l10n.enterTitle;
             }
             return null;
           },
@@ -48,19 +52,19 @@ class ExpenseFormFields extends StatelessWidget {
         TextFormField(
           controller: amountController,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          decoration: const InputDecoration(
-            labelText: 'المبلغ',
+          decoration: InputDecoration(
+            labelText: l10n.amount,
             border: OutlineInputBorder(),
           ),
           validator: (value) {
             if (value == null || value.trim().isEmpty) {
-              return 'الرجاء إدخال المبلغ';
+              return l10n.enterAmount;
             }
 
             final parsedAmount = double.tryParse(value.trim());
 
             if (parsedAmount == null || parsedAmount <= 0) {
-              return 'الرجاء إدخال مبلغ صحيح أكبر من 0';
+              return l10n.invalidAmount;
             }
 
             return null;
@@ -71,8 +75,8 @@ class ExpenseFormFields extends StatelessWidget {
         // Category
         DropdownButtonFormField<String>(
           initialValue: selectedCategory,
-          decoration: const InputDecoration(
-            labelText: 'التصنيف',
+          decoration: InputDecoration(
+            labelText: l10n.category,
             border: OutlineInputBorder(),
           ),
           items: CategoryInfo.categories.map((item) {
@@ -82,7 +86,7 @@ class ExpenseFormFields extends StatelessWidget {
                 children: [
                   Icon(item.icon, size: 20),
                   const SizedBox(width: 8),
-                  Text(item.name),
+                  Text(getCategoryLabel(item.name, l10n)),
                 ],
               ),
             );
@@ -99,18 +103,14 @@ class ExpenseFormFields extends StatelessWidget {
         InkWell(
           onTap: onDateTap,
           child: InputDecorator(
-            decoration: const InputDecoration(
-              labelText: 'التاريخ',
+            decoration: InputDecoration(
+              labelText: l10n.date,
               border: OutlineInputBorder(),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  '${selectedDate.year}-'
-                  '${selectedDate.month.toString().padLeft(2, '0')}-'
-                  '${selectedDate.day.toString().padLeft(2, '0')}',
-                ),
+                Text(DateFormat.yMMMd(l10n.localeName).format(selectedDate)),
                 const Icon(Icons.calendar_today),
               ],
             ),
@@ -121,8 +121,8 @@ class ExpenseFormFields extends StatelessWidget {
         // Note
         TextFormField(
           controller: noteController,
-          decoration: const InputDecoration(
-            labelText: 'ملاحظة (اختياري)',
+          decoration: InputDecoration(
+            labelText: l10n.optionalNote,
             border: OutlineInputBorder(),
           ),
         ),

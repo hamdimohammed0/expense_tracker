@@ -1,3 +1,4 @@
+import 'package:expense_tracker/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:expense_tracker/core/category_info.dart';
 import 'package:expense_tracker/models/expense_statistics.dart';
@@ -10,10 +11,29 @@ class ExpenseCategoryStatisticsItem extends StatelessWidget {
     required this.categoryStatistics,
   });
 
+  String _getCategoryLabel(String category, AppLocalizations l10n) {
+    switch (category) {
+      case 'طعام':
+        return l10n.food;
+      case 'مواصلات':
+        return l10n.transportation;
+      case 'تسوق':
+        return l10n.shopping;
+      case 'فواتير':
+        return l10n.bills;
+      case 'ترفيه':
+        return l10n.entertainment;
+      case 'عام':
+        return l10n.general;
+      default:
+        return category;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-
+    final l10n = AppLocalizations.of(context)!;
     return Card(
       margin: const EdgeInsets.symmetric(vertical: 6.0),
       elevation: 1,
@@ -34,7 +54,7 @@ class ExpenseCategoryStatisticsItem extends StatelessWidget {
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
-                    categoryStatistics.category,
+                    _getCategoryLabel(categoryStatistics.category, l10n),
                     style: theme.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),

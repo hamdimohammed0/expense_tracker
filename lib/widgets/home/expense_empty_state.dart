@@ -1,3 +1,4 @@
+import 'package:expense_tracker/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 class ExpenseEmptyState extends StatelessWidget {
@@ -14,6 +15,7 @@ class ExpenseEmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return ListView(
       children: [
         Padding(
@@ -30,9 +32,7 @@ class ExpenseEmptyState extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               Text(
-                hasActiveFilters
-                    ? 'لا توجد مصروفات مطابقة للفلاتر'
-                    : 'لا توجد مصروفات بعد',
+                hasActiveFilters ? l10n.noMatchingExpenses : l10n.noExpensesYet,
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
                   color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -43,7 +43,7 @@ class ExpenseEmptyState extends StatelessWidget {
                 onPressed: hasActiveFilters ? onResetFilters : onAddExpense,
                 icon: Icon(hasActiveFilters ? Icons.filter_alt_off : Icons.add),
                 label: Text(
-                  hasActiveFilters ? 'إعادة ضبط الفلاتر' : 'إضافة مصروف',
+                  hasActiveFilters ? l10n.resetFilters : l10n.addExpense,
                 ),
               ),
             ],

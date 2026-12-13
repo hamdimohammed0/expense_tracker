@@ -1,3 +1,4 @@
+import 'package:expense_tracker/l10n/generated/app_localizations.dart';
 import 'package:expense_tracker/screens/add_expense_screen.dart';
 import 'package:expense_tracker/widgets/home/expense_category_filter.dart';
 import 'package:expense_tracker/widgets/home/expense_date_filter.dart';
@@ -29,19 +30,20 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Future<bool?> _showDeleteConfirmation(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('تأكيد الحذف'),
-        content: const Text('هل تريد حذف هذا المصروف؟'),
+        title: Text(l10n.confirmDelete),
+        content: Text(l10n.deleteExpenseConfirmation),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('إلغاء'),
+            child: Text(l10n.cancel),
           ),
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text('حذف', style: TextStyle(color: Colors.red)),
+            child: Text(l10n.delete, style: const TextStyle(color: Colors.red)),
           ),
         ],
       ),
@@ -57,14 +59,15 @@ class _HomeScreenState extends State<HomeScreen> {
     BuildContext context,
     DateTimeRange? currentRange,
   ) async {
+    final l10n = AppLocalizations.of(context)!;
     final pickedRange = await showDateRangePicker(
       context: context,
       initialDateRange: currentRange,
       firstDate: DateTime(2000),
       lastDate: DateTime(2100),
-      helpText: 'اختر النطاق الزمني',
-      cancelText: 'إلغاء',
-      confirmText: 'تأكيد',
+      helpText: l10n.selectDateRange,
+      cancelText: l10n.cancel,
+      confirmText: l10n.confirm,
     );
 
     if (pickedRange != null && context.mounted) {
@@ -82,8 +85,9 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
-      appBar: AppBar(title: const Text('Expense Tracker'), centerTitle: true),
+      appBar: AppBar(title: Text(l10n.appTitle), centerTitle: true),
 
       body: BlocConsumer<ExpenseCubit, ExpenseState>(
         listener: (context, state) {
@@ -93,7 +97,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ..hideCurrentSnackBar()
               ..showSnackBar(
                 SnackBar(
-                  content: Text('فشل حذف المصروف: ${state.message}'),
+                  content: Text(l10n.deleteExpenseFailed),
                   backgroundColor: Colors.red,
                 ),
               );
@@ -213,7 +217,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      displayState.message,
+                      l10n.loadExpensesFailed,
                       style: const TextStyle(color: Colors.red),
                       textAlign: TextAlign.center,
                     ),
@@ -222,16 +226,14 @@ class _HomeScreenState extends State<HomeScreen> {
                       onPressed: () {
                         context.read<ExpenseCubit>().fetchExpenses();
                       },
-                      child: const Text('إعادة المحاولة'),
+                      child: Text(l10n.retry),
                     ),
                   ],
                 ),
               ),
             );
           }
-          return const SizedBox(
-            child: Center(child: Text('حدث خطئ غير متوقع')),
-          );
+          return SizedBox(child: Center(child: Text(l10n.unexpectedError)));
         },
       ),
       floatingActionButton: FloatingActionButton(

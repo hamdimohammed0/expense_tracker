@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:expense_tracker/cubits/expense_cubit.dart';
 import 'package:expense_tracker/models/expense_model.dart';
+import 'package:expense_tracker/l10n/generated/app_localizations.dart';
 
 class AddExpenseScreen extends StatefulWidget {
   final ExpenseModel? expense;
@@ -122,8 +123,12 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
         ..showSnackBar(
-          const SnackBar(
-            content: Text('فشل حفظ المصروف، يرجى المحاولة مرة أخرى'),
+          SnackBar(
+            content: Text(
+              widget.expense == null
+                  ? AppLocalizations.of(context)!.addExpenseFailed
+                  : AppLocalizations.of(context)!.updateExpenseFailed,
+            ),
           ),
         );
     }
@@ -132,9 +137,11 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
   @override
   Widget build(BuildContext context) {
     final isEditing = widget.expense != null;
-
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
-      appBar: AppBar(title: Text(isEditing ? 'تعديل المصروف' : 'إضافة مصروف')),
+      appBar: AppBar(
+        title: Text(isEditing ? l10n.editExpense : l10n.addExpense),
+      ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
         child: Form(

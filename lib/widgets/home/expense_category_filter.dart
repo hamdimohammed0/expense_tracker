@@ -1,3 +1,5 @@
+import 'package:expense_tracker/core/category_localization.dart';
+import 'package:expense_tracker/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 class ExpenseCategoryFilter extends StatelessWidget {
@@ -14,6 +16,7 @@ class ExpenseCategoryFilter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return SizedBox(
       height: 42,
       child: ListView.builder(
@@ -28,7 +31,7 @@ class ExpenseCategoryFilter extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 4.0),
             child: FilterChip(
               selected: isSelected,
-              label: Text(category),
+              label: Text(getCategoryLabel(category, l10n)),
               onSelected: (selected) {
                 onCategorySelected(category);
               },

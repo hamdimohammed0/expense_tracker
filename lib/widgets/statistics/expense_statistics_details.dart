@@ -1,3 +1,4 @@
+import 'package:expense_tracker/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:expense_tracker/models/expense_statistics.dart';
 
@@ -9,7 +10,7 @@ class ExpenseStatisticsDetails extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-
+    final l10n = AppLocalizations.of(context)!;
     return Row(
       children: [
         Expanded(
@@ -19,7 +20,7 @@ class ExpenseStatisticsDetails extends StatelessWidget {
               padding: const EdgeInsets.all(12.0),
               child: Column(
                 children: [
-                  Text('المتوسط', style: theme.textTheme.bodySmall),
+                  Text(l10n.averageExpense, style: theme.textTheme.bodySmall),
                   const SizedBox(height: 4),
                   Text(
                     '\$${statistics.average.toStringAsFixed(2)}',
@@ -40,7 +41,7 @@ class ExpenseStatisticsDetails extends StatelessWidget {
               padding: const EdgeInsets.all(12.0),
               child: Column(
                 children: [
-                  Text('الأعلى', style: theme.textTheme.bodySmall),
+                  Text(l10n.highestExpense, style: theme.textTheme.bodySmall),
                   const SizedBox(height: 4),
                   Text(
                     '\$${statistics.highest.toStringAsFixed(2)}',
@@ -62,7 +63,7 @@ class ExpenseStatisticsDetails extends StatelessWidget {
               padding: const EdgeInsets.all(12.0),
               child: Column(
                 children: [
-                  Text('الأقل', style: theme.textTheme.bodySmall),
+                  Text(l10n.lowestExpense, style: theme.textTheme.bodySmall),
                   const SizedBox(height: 4),
                   Text(
                     '\$${statistics.lowest.toStringAsFixed(2)}',

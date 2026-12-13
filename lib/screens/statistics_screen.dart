@@ -1,3 +1,4 @@
+import 'package:expense_tracker/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:expense_tracker/cubits/expense_cubit.dart';
@@ -13,8 +14,9 @@ class StatisticsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
-      appBar: AppBar(title: const Text('الإحصائيات'), centerTitle: true),
+      appBar: AppBar(title: Text(l10n.statistics), centerTitle: true),
       body: BlocBuilder<ExpenseCubit, ExpenseState>(
         builder: (context, state) {
           final displayState = state is ExpenseOperationError
@@ -56,7 +58,7 @@ class StatisticsScreen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      displayState.message,
+                      l10n.loadExpensesFailed,
                       style: const TextStyle(color: Colors.red),
                       textAlign: TextAlign.center,
                     ),
@@ -65,7 +67,7 @@ class StatisticsScreen extends StatelessWidget {
                       onPressed: () {
                         context.read<ExpenseCubit>().fetchExpenses();
                       },
-                      child: const Text('إعادة المحاولة'),
+                      child: Text(l10n.retry),
                     ),
                   ],
                 ),
