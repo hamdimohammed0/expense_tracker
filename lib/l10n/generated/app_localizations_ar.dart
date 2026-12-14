@@ -226,4 +226,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noStatisticsData => 'لا توجد بيانات لحساب الإحصائيات';
+
+  @override
+  String get lightMode => 'الوضع الفاتح';
+
+  @override
+  String get darkMode => 'الوضع الداكن';
 }

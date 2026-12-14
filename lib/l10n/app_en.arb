@@ -94,6 +94,9 @@
 
 "count": "Count",
 "byCategory": "By Category",
-"noStatisticsData": "No data available for statistics"
+"noStatisticsData": "No data available for statistics",
+
+"lightMode": "Light Mode",
+"darkMode": "Dark Mode"
 
 }

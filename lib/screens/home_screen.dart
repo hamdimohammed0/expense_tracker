@@ -1,3 +1,4 @@
+import 'package:expense_tracker/cubits/theme_cubit.dart';
 import 'package:expense_tracker/l10n/generated/app_localizations.dart';
 import 'package:expense_tracker/screens/add_expense_screen.dart';
 import 'package:expense_tracker/widgets/home/expense_category_filter.dart';
@@ -87,7 +88,23 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.appTitle), centerTitle: true),
+      appBar: AppBar(
+        title: Text(l10n.appTitle), centerTitle: true ,
+        actions: [
+          BlocBuilder<ThemeCubit, ThemeMode>(
+            builder: (context, themeModel) {
+              final isDark = themeModel == ThemeMode.dark;
+              return IconButton(
+                onPressed: () {
+                  context.read<ThemeCubit>().toggleTheme();
+                },
+                icon: Icon(isDark ? Icons.light_mode : Icons.dark_mode),
+                tooltip: isDark ? l10n.lightMode : l10n.darkMode,
+              );
+            },
+          ),
+        ],
+        ),
 
       body: BlocConsumer<ExpenseCubit, ExpenseState>(
         listener: (context, state) {

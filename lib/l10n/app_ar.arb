@@ -94,7 +94,10 @@
 
 "count": "العدد",
 "byCategory": "حسب التصنيف",
-"noStatisticsData": "لا توجد بيانات لحساب الإحصائيات"
+"noStatisticsData": "لا توجد بيانات لحساب الإحصائيات",
+
+"lightMode": "الوضع الفاتح",
+"darkMode": "الوضع الداكن"
 
 
 

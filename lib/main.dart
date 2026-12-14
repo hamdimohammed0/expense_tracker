@@ -1,5 +1,6 @@
 import 'package:expense_tracker/cubits/expense_cubit.dart';
 import 'package:expense_tracker/cubits/locale_cubit.dart';
+import 'package:expense_tracker/cubits/theme_cubit.dart';
 import 'package:expense_tracker/data/database_helper.dart';
 import 'package:expense_tracker/l10n/generated/app_localizations.dart';
 import 'package:expense_tracker/repositories/expense_repository.dart';
@@ -28,14 +29,20 @@ class ExpenseTrackerApp extends StatelessWidget {
           },
         ),
         BlocProvider<LocaleCubit>(create: (context) => LocaleCubit()),
+        BlocProvider<ThemeCubit>(create: (context) => ThemeCubit()),
       ],
-      child: const AppView(),
+      child: BlocBuilder<ThemeCubit, ThemeMode>(
+        builder: (context, themeMode) {
+          return AppView(themeMode: themeMode);
+        },
+      ),
     );
   }
 }
 
 class AppView extends StatelessWidget {
-  const AppView({super.key});
+  final ThemeMode themeMode;
+  const AppView({super.key, required this.themeMode});
 
   @override
   Widget build(BuildContext context) {
@@ -68,7 +75,7 @@ class AppView extends StatelessWidget {
             ),
           ),
 
-          themeMode: ThemeMode.system,
+          themeMode: themeMode,
 
           locale: locale,
           localizationsDelegates: AppLocalizations.localizationsDelegates,

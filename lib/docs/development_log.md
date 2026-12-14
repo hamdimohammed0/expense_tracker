@@ -257,5 +257,54 @@ Add Arabic and English language support to the application.
 ### Documentation
 - Updated README.md to include localization features and technologies.
 
+### Git Commit
+- Commit: `2e9e9aa`
+- Message: `feat: add Arabic and English localization`
+
+## Step 09 – Theme Switching Implementation
+
+### Objective
+Implement theme switching to allow users to switch between Light and Dark modes.
+
+### Implemented
+
+**1. Theme Management**
+- Created `ThemeCubit` to manage the application theme.
+- Implemented theme switching between Light and Dark modes.
+- Used `ThemeMode` to represent the current application theme.
+
+**2. Theme Persistence**
+- Used SharedPreferences to save the selected theme.
+- Implemented theme restoration when the application starts.
+- Used Light mode as the default theme when no saved preference exists.
+- Added error handling for theme loading and saving operations.
+
+**3. Application Integration**
+- Registered ThemeCubit in MultiBlocProvider.
+- Connected ThemeCubit state to AppView.
+- Updated MaterialApp to use the current theme mode.
+- Configured Light and Dark themes using Material 3 and Teal as the seed color.
+
+**4. Theme Switching UI**
+- Added a theme switching IconButton to the HomeScreen AppBar.
+- Displayed the appropriate icon based on the current theme.
+- Added localized tooltips for Light Mode and Dark Mode.
+
+**5. Localization Updates**
+- Added `lightMode` and `darkMode` translation keys.
+- Updated both Arabic and English ARB files.
+
+### Technical Decisions
+- Used Cubit to manage theme state.
+- Used ThemeMode to control the application appearance.
+- Used SharedPreferences to persist the user's theme preference.
+- Applied theme changes immediately through BlocBuilder.
+- Kept theme management separate from locale and expense state management.
+
+### Verification
+- Ran the application and manually verified theme switching.
+- Verified that the selected theme is restored after restarting the application.
+- Verified that the application interface updates correctly when switching between Light and Dark modes.
+
 ### Git
 - Pending commit.
